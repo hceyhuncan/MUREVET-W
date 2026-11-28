@@ -30,6 +30,7 @@ panel() {
   flutter --disable-analytics >/dev/null 2>&1 || true
   flutter pub get
   flutter build web -t lib/main_admin.dart --release
+  rm -rf "$ROOT/firebase/web-build" && cp -r "$ROOT/app/build/web" "$ROOT/firebase/web-build"
   cd "$ROOT/firebase"
   $FT deploy --only hosting:admin --project $PROJECT --non-interactive
 }
@@ -40,6 +41,7 @@ onizleme() {
   cd "$ROOT/app"
   flutter pub get
   flutter build web -t lib/main.dart --release
+  rm -rf "$ROOT/firebase/web-build" && cp -r "$ROOT/app/build/web" "$ROOT/firebase/web-build"
   cd "$ROOT/firebase"
   $FT hosting:channel:deploy onizleme --only admin --expires 14d --project $PROJECT --non-interactive
 }
