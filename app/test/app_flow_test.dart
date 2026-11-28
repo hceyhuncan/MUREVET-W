@@ -37,15 +37,21 @@ void main() {
     expect(w.lastCode, isNull);
   });
 
-  testWidgets('giriş yapmamış kullanıcı kodu yazar, Google ile girer ve onay beklemeye düşer', (t) async {
+  testWidgets('misafir hesapsız, kod ve adla katılır ve onay beklemeye düşer', (t) async {
     final auth = FakeAuth();
     final w = FakeWeddings()
       ..joinResult = const JoinResult(weddingId: 'w1', role: MemberRole.guest, status: MemberStatus.pending);
     await pumpApp(t, auth, w);
     await t.tap(find.byKey(const Key('gate-have-code')));
     await t.pumpAndSettle();
-    expect(find.text('Google ile giriş yap'), findsOneWidget);
+    expect(find.textContaining('Hesap veya e-posta gerekmez'), findsOneWidget);
     await t.enterText(find.byKey(const Key('join-code')), 'abc d234');
+    await t.tap(find.byKey(const Key('join-submit')));
+    await t.pumpAndSettle();
+    // Ad boşsa oturum açılmaz
+    expect(auth.signInCalls, 0);
+    expect(find.text('Katıl'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('join-name')), 'Ayşe Yılmaz');
     await t.tap(find.byKey(const Key('join-submit')));
     await t.pumpAndSettle();
     expect(auth.signInCalls, 1);

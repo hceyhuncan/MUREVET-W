@@ -11,7 +11,9 @@ class AppUser {
 abstract class AuthRepository {
   Stream<AppUser?> authStateChanges();
   AppUser? get currentUser;
-  Future<AppUser> signInWithGoogle();
+  /// Misafirler hesap açmaz: kod + ad ile arka planda anonim oturum açılır.
+  /// Böylece şikayet, engelleme ve silme kişiye bağlı kalır, e-posta toplanmaz.
+  Future<AppUser> signInAnonymously();
   Future<void> signOut();
   /// Hesabı ve tüm kişisel verileri sunucuda siler (Play + KVKK).
   Future<void> deleteAccount();

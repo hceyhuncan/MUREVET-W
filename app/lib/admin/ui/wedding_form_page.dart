@@ -24,7 +24,7 @@ class _WeddingFormPageState extends State<WeddingFormPage> {
   late final _contract = TextEditingController(text: widget.initial?.contractRef ?? '');
   PackagePreset _package = PackagePreset.full;
   late DateTime _day = widget.initial?.paylasim.start ?? widget._clock().add(const Duration(days: 30));
-  late bool _approval = widget.initial?.requireApproval ?? true;
+  final bool _approval = false; // Karar 002: onay adımı yok
   late ModuleWindow _k;
   late ModuleWindow _p;
   bool _saving = false;
@@ -232,12 +232,6 @@ class _WeddingFormPageState extends State<WeddingFormPage> {
               _p,
               'paylasim',
               (w) => setState(() => _p = w),
-            ),
-            SwitchListTile(
-              key: const Key('approval'),
-              title: const Text('Davetliler sahip onayıyla girsin'),
-              value: _approval,
-              onChanged: (v) => setState(() => _approval = v),
             ),
             if (_error != null)
               Padding(

@@ -30,7 +30,7 @@ cd app && flutter run --dart-define=USE_EMULATOR=true     # emülatör adresi 10
 
 ## Henüz yapılmayanlar
 - Gerçek Firebase projesi (`murevet-dev`) ve `flutterfire configure` (Can'ın hesabı gerekli).
-- Google ile girişin Android tarafı: SHA-1 parmak izi ve `google-services.json` gerçek projede eklenecek.
+- Misafir girişi: kod + ad, arka planda Firebase anonim oturumu (Karar 001). Uygulamada Google girişi yok; yalnızca yönetim paneli Google kullanır.
 - QR okutma (kamera) ve `https://…/join?code=` bağlantı alanı (alan adı belli olunca).
 - Storage kuralı testleri (PR C ile).
 
@@ -38,5 +38,5 @@ cd app && flutter run --dart-define=USE_EMULATOR=true     # emülatör adresi 10
 - Proje: `murevet-dev` (Blaze). Firestore ve Storage `europe-west1`, üretim modunda (her şey kapalı; kurallar deploy edilene kadar).
 - Ayarlar `app/lib/config/firebase_config.dart` içinde (Android ve web). `google-services.json` kullanılmıyor; Dart tarafında başlatılıyor.
 - Emülatör: `--dart-define=USE_EMULATOR=true`.
-- Bekleyen: debug ve Play imza SHA-1 parmak izleri Android uygulamasına eklenmeli (Google girişi için zorunlu). API anahtarlarına uygulama kısıtlaması eklenmeli (DOĞRULA).
+- Bekleyen: API anahtarlarına uygulama kısıtlaması eklenmeli (DOĞRULA).
 - Deploy (kurallar, indeksler, fonksiyonlar, panel) Can'ın onayıyla: `cd firebase && firebase deploy --project murevet-dev`.

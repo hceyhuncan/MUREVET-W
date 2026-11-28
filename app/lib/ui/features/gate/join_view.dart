@@ -99,16 +99,14 @@ class _JoinViewState extends State<JoinView> {
                 Text(err, key: const Key('join-error'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 const SizedBox(height: 12),
               ],
-              if (!vm.signedIn) ...[
-                Text(l.signInRequired),
-                const SizedBox(height: 12),
-              ],
+              Text(l.noAccountNeeded, style: Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height: 12),
               FilledButton(
                 key: const Key('join-submit'),
                 onPressed: vm.busy ? null : vm.submit,
                 child: vm.busy
                     ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(vm.signedIn ? l.join : l.signInWithGoogle),
+                    : Text(l.join),
               ),
             ],
           );

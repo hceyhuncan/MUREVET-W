@@ -28,9 +28,9 @@ class FakeAuth implements AuthRepository {
   }
 
   @override
-  Future<AppUser> signInWithGoogle() async {
+  Future<AppUser> signInAnonymously() async {
     signInCalls++;
-    _user = const AppUser(uid: 'u1', displayName: 'Ayşe Yılmaz');
+    _user = const AppUser(uid: 'u1');
     _ctrl.add(_user);
     return _user!;
   }
