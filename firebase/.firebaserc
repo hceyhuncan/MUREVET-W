@@ -1,1 +1,1 @@
-{ "projects": { "default": "demo-murevet" }, "targets": { "demo-murevet": { "hosting": { "admin": ["demo-murevet"] } } } }
+{ "projects": { "default": "murevet-dev", "demo": "demo-murevet" }, "targets": { "murevet-dev": { "hosting": { "admin": ["murevet-dev"] } }, "demo-murevet": { "hosting": { "admin": ["demo-murevet"] } } } }
