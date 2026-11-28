@@ -12,7 +12,7 @@ import 'config/firebase_config.dart';
 /// Yayın: flutter build web -t lib/main_admin.dart  →  firebase deploy --only hosting:admin
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: demoOptions);
+  await Firebase.initializeApp(options: firebaseOptions);
   final functions = FirebaseFunctions.instanceFor(region: 'europe-west1');
   if (useEmulator) {
     await FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);

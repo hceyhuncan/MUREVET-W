@@ -49,7 +49,7 @@
   "hosting": [
     {
       "target": "admin",
-      "public": "../app/build/web",
+      "public": "web-build",
       "ignore": [
         "firebase.json",
         "**/.*"

@@ -1,7 +1,9 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../config/firebase_config.dart';
 import '../repositories/auth_repository.dart';
 
 class FirebaseAuthRepository implements AuthRepository {
@@ -25,8 +27,13 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<AppUser> signInWithGoogle() async {
+    if (kIsWeb) {
+      // Tarayıcı önizlemesi: google_sign_in web'de authenticate() desteklemez.
+      final result = await _auth.signInWithPopup(GoogleAuthProvider());
+      return _map(result.user)!;
+    }
     if (!_googleReady) {
-      await _google.initialize();
+      await _google.initialize(serverClientId: googleServerClientId);
       _googleReady = true;
     }
     final account = await _google.authenticate();
