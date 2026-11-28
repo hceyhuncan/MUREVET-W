@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Murevet: Google Cloud Shell'den murevet-dev'e yükleme.
 # Cloud Shell proje sahibinin oturumuyla çalışır; anahtar dosyası veya giriş kodu gerekmez.
-# Kullanım: bash scripts/cloudshell-deploy.sh [kurallar|fonksiyonlar|panel|hepsi]
+# Kullanım: bash scripts/cloudshell-deploy.sh [kurallar|fonksiyonlar|panel|onizleme|hepsi]
 set -euo pipefail
 PROJECT=murevet-dev
 WHAT=${1:-hepsi}
@@ -34,10 +34,21 @@ panel() {
   $FT deploy --only hosting:admin --project $PROJECT --non-interactive
 }
 
+# Misafir uygulamasının tarayıcı önizlemesi: geçici (14 gün) bir Hosting önizleme kanalına yüklenir.
+onizleme() {
+  export PATH="$HOME/flutter/bin:$PATH"
+  cd "$ROOT/app"
+  flutter pub get
+  flutter build web -t lib/main.dart --release
+  cd "$ROOT/firebase"
+  $FT hosting:channel:deploy onizleme --only admin --expires 14d --project $PROJECT --non-interactive
+}
+
 case "$WHAT" in
   kurallar) kurallar ;;
   fonksiyonlar) fonksiyonlar ;;
   panel) panel ;;
+  onizleme) onizleme ;;
   hepsi) kurallar; fonksiyonlar; panel ;;
   *) echo "Bilinmeyen: $WHAT"; exit 1 ;;
 esac
