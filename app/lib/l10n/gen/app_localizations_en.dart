@@ -57,10 +57,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get join => 'Join';
 
   @override
-  String get signInRequired => 'Sign in with your Google account to join.';
-
-  @override
-  String get signInWithGoogle => 'Sign in with Google';
+  String get noAccountNeeded =>
+      'No account or email needed; your code and name are enough.';
 
   @override
   String get errorCodeNotFound => 'This code is invalid or no longer in use.';

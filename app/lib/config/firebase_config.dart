@@ -11,9 +11,6 @@ import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatf
 const useEmulator = bool.fromEnvironment('USE_EMULATOR');
 const emulatorHost = String.fromEnvironment('EMULATOR_HOST', defaultValue: '10.0.2.2');
 
-/// Google ile girişte ID token'ın Firebase'e uygun olması için web istemci kimliği.
-const googleServerClientId = '213850344705-9pkfgnafsqmgnio2tumru0padk888qtu.apps.googleusercontent.com';
-
 const _android = FirebaseOptions(
   apiKey: 'AIzaSyBt7YXwBnlGS8AZXkMNOaBzmsB26mja2mc',
   appId: '1:213850344705:android:a1de230e42993f14061f00',

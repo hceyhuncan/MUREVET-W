@@ -29,7 +29,8 @@ class JoinViewModel extends ChangeNotifier {
     if (name.isEmpty) name = _auth.currentUser?.displayName ?? '';
   }
 
-  /// Kodu doğrular, gerekirse Google ile giriş yaptırır ve katılır.
+  /// Kodu ve adı doğrular, gerekirse arka planda anonim oturum açar ve katılır.
+  /// Misafirden e-posta veya hesap istenmez.
   Future<void> submit() async {
     fieldError = null;
     joinError = null;
@@ -39,17 +40,15 @@ class JoinViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    if (name.trim().isEmpty) {
+      fieldError = JoinFieldError.nameRequired;
+      notifyListeners();
+      return;
+    }
     busy = true;
     notifyListeners();
     try {
-      if (!signedIn) {
-        await _auth.signInWithGoogle();
-        prefillName();
-      }
-      if (name.trim().isEmpty) {
-        fieldError = JoinFieldError.nameRequired;
-        return;
-      }
+      if (!signedIn) await _auth.signInAnonymously();
       result = await _weddings.joinWithCode(code: normalized, displayName: name.trim());
     } on JoinException catch (e) {
       joinError = e.error;

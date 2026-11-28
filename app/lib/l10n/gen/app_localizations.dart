@@ -188,17 +188,11 @@ abstract class AppLocalizations {
   /// **'Katıl'**
   String get join;
 
-  /// No description provided for @signInRequired.
+  /// No description provided for @noAccountNeeded.
   ///
   /// In tr, this message translates to:
-  /// **'Katılmak için Google hesabınızla giriş yapın.'**
-  String get signInRequired;
-
-  /// No description provided for @signInWithGoogle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Google ile giriş yap'**
-  String get signInWithGoogle;
+  /// **'Hesap veya e-posta gerekmez; kodunuz ve adınız yeterli.'**
+  String get noAccountNeeded;
 
   /// No description provided for @errorCodeNotFound.
   ///

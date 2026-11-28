@@ -57,10 +57,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get join => 'Katıl';
 
   @override
-  String get signInRequired => 'Katılmak için Google hesabınızla giriş yapın.';
-
-  @override
-  String get signInWithGoogle => 'Google ile giriş yap';
+  String get noAccountNeeded =>
+      'Hesap veya e-posta gerekmez; kodunuz ve adınız yeterli.';
 
   @override
   String get errorCodeNotFound => 'Bu kod geçersiz veya artık kullanılmıyor.';

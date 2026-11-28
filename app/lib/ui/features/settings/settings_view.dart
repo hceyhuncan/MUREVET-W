@@ -42,14 +42,6 @@ class SettingsView extends StatelessWidget {
       body: ListView(
         children: [
           ListTile(
-            leading: const Icon(Icons.logout),
-            title: Text(l.signOut),
-            onTap: () async {
-              await auth.signOut();
-              if (context.mounted) context.go('/');
-            },
-          ),
-          ListTile(
             key: const Key('delete-account'),
             leading: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
             title: Text(l.deleteAccount, style: TextStyle(color: Theme.of(context).colorScheme.error)),
