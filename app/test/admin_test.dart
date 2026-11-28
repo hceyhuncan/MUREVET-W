@@ -202,7 +202,7 @@ void main() {
     await pump(t, repo);
     await t.tap(find.byKey(const Key('wedding-w1')));
     await t.pumpAndSettle();
-    expect(find.textContaining('40 aktif, 3 onay bekliyor'), findsOneWidget);
+    expect(find.textContaining('40 kişi'), findsOneWidget);
     expect(find.textContaining('Çıplaklık'), findsOneWidget);
 
     await t.tap(find.byKey(const Key('toggle-active')));

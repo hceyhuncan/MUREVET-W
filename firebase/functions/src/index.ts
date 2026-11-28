@@ -105,14 +105,17 @@ export const joinWithCode = onCall(async (req) => {
         tx.update(mRef, { role: 'owner', status: 'active' });
         tx.set(db().doc(`users/${uid}/memberships/${weddingId}`), { role: 'owner' }, { merge: true });
       }
-      return { weddingId, status: role === 'owner' ? 'active' : m.status, role: role === 'owner' ? 'owner' : m.role };
+      // Onay adımı kaldırıldı (Karar 002): eski "pending" kayıtlar tekrar kodla gelince açılır.
+      if (m.status === 'pending' && role !== 'owner') tx.update(mRef, { status: 'active' });
+      return { weddingId, status: 'active', role: role === 'owner' ? 'owner' : m.role };
     }
 
     if (role === 'owner' && ownerCount >= 2) {
       throw new HttpsError('failed-precondition', 'Bu düğünün sahip sayısı dolu');
     }
 
-    const status = role === 'owner' || w.requireApproval !== true ? 'active' : 'pending';
+    // Kod tek kapıdır; misafir onay beklemeden girer (Karar 002).
+    const status = 'active';
     tx.set(mRef, { role, status, displayName, joinedAt: FieldValue.serverTimestamp() });
     tx.set(db().doc(`users/${uid}/memberships/${weddingId}`), {
       weddingId, title: w.title, role, joinedAt: FieldValue.serverTimestamp(),
@@ -128,7 +131,7 @@ export const adminCreateWedding = onCall(async (req) => {
   requireAdmin(req);
   const title = reqString(req.data?.title, 'title', 1, 80);
   const modules = parseModules(req.data?.modules);
-  const requireApproval = req.data?.requireApproval !== false;
+  const requireApproval = false; // Karar 002: onay adımı yok
   const contractRef = req.data?.contractRef ? reqString(req.data.contractRef, 'contractRef', 1, 64) : null;
 
   const wRef = db().collection('weddings').doc();
@@ -153,7 +156,6 @@ export const adminUpdateWedding = onCall(async (req) => {
     if (!['active', 'closed'].includes(req.data.status)) throw new HttpsError('invalid-argument', 'status geçersiz');
     update.status = req.data.status;
   }
-  if (req.data?.requireApproval !== undefined) update.requireApproval = req.data.requireApproval === true;
   if (req.data?.title !== undefined) update.title = reqString(req.data.title, 'title', 1, 80);
   if (Object.keys(update).length === 0) throw new HttpsError('invalid-argument', 'Değişiklik yok');
   const ref = db().doc(`weddings/${weddingId}`);

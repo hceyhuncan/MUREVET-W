@@ -42,12 +42,12 @@ class CodesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _row(context, 'Sahip kodu', codes.ownerCode, 'En fazla 2 kişi. Sadece çifte teslim edin.', 'owner-code'),
+        _row(context, 'Çift kodu', codes.ownerCode, 'Sadece gelin ve damada verin (en fazla 2 kişi). Bu kodla girenler düğünü yönetir.', 'owner-code'),
         _row(
           context,
           'Davetli kodu',
           codes.guestCode,
-          'Davetiye ve masalarda paylaşılır.',
+          'Davetiye ve masalarda paylaşın. Bu kodla giren herkes doğrudan düğüne katılır.',
           'guest-code',
           extra: onRotateGuest == null
               ? null

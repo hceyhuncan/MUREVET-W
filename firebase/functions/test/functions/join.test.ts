@@ -41,7 +41,7 @@ test('yönetici olmayan düğün açamaz', async () => {
   await expect(call('adminCreateWedding', { title: 'X', modules: modules() })).rejects.toMatchObject({ code: 'functions/permission-denied' });
 });
 
-test('yönetici düğün açar; sahip ve davetli kodla katılır; onay akışı çalışır', async () => {
+test('yönetici düğün açar; çift ve davetli kodla onaysız katılır', async () => {
   await signInAsAdmin();
   const created = await call('adminCreateWedding', { title: 'Ayşe & Mehmet', modules: modules(), requireApproval: true, contractRef: 'LS-2026-001' });
   expect(created.ownerCode).toHaveLength(10);
@@ -55,10 +55,18 @@ test('yönetici düğün açar; sahip ve davetli kodla katılır; onay akışı 
   // Küçük harf ve boşlukla yazılan kod da kabul edilir
   const pretty = created.guestCode.toLowerCase().replace(/(...)/, '$1 ');
   const g = await call('joinWithCode', { code: pretty, displayName: 'Ali' });
-  expect(g).toMatchObject({ role: 'guest', status: 'pending' });
+  expect(g).toMatchObject({ role: 'guest', status: 'active' });
 
   const m = await adminDb().doc(`weddings/${created.weddingId}/members/${guestUid}`).get();
-  expect(m.data()).toMatchObject({ role: 'guest', status: 'pending', displayName: 'Ali' });
+  expect(m.data()).toMatchObject({ role: 'guest', status: 'active', displayName: 'Ali' });
+  const w = await adminDb().doc(`weddings/${created.weddingId}`).get();
+  expect(w.data()?.requireApproval).toBe(false);
+
+  // Eski sürümden kalan onay bekleyen kayıt, kodla tekrar gelince açılır
+  await adminDb().doc(`weddings/${created.weddingId}/members/${guestUid}`).update({ status: 'pending' });
+  const again = await call('joinWithCode', { code: created.guestCode, displayName: 'Ali' });
+  expect(again).toMatchObject({ role: 'guest', status: 'active' });
+  expect((await adminDb().doc(`weddings/${created.weddingId}/members/${guestUid}`).get()).data()?.status).toBe('active');
   const ms = await adminDb().doc(`users/${ownerUid}/memberships/${created.weddingId}`).get();
   expect(ms.data()).toMatchObject({ role: 'owner', title: 'Ayşe & Mehmet' });
 });

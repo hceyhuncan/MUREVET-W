@@ -89,7 +89,7 @@ class WeddingDraft {
     final kStart = DateTime(today.year, today.month, today.day);
     return WeddingDraft(
       title: title,
-      requireApproval: true,
+      requireApproval: false,
       katilimci: ModuleWindow(
         enabled: p == PackagePreset.full || p == PackagePreset.katilimci || p == PackagePreset.custom,
         start: kStart.isBefore(day) ? kStart : day,

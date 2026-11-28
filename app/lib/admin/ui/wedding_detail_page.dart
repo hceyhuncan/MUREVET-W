@@ -81,13 +81,12 @@ class WeddingDetailPage extends StatelessWidget {
                     children: [
                       Text('Paket: ${w.packageLabel}'),
                       if (w.contractRef != null) Text('Sözleşme: ${w.contractRef}'),
-                      Text(w.requireApproval ? 'Davetliler onayla girer' : 'Davetliler kodla doğrudan girer'),
                       Text(w.isActive ? 'Durum: Aktif' : 'Durum: Kapalı (kimse yazamaz)', key: const Key('status')),
                       StreamBuilder<AdminMemberCounts>(
                         stream: repo.watchMemberCounts(weddingId),
                         builder: (context, s) => s.hasData
                             ? Text(
-                                'Üyeler: ${s.data!.active} aktif, ${s.data!.pending} onay bekliyor, ${s.data!.owners} sahip',
+                                'Üyeler: ${s.data!.active} kişi, ${s.data!.owners} çift',
                                 key: const Key('member-counts'),
                               )
                             : const SizedBox.shrink(),
