@@ -25,8 +25,9 @@ jobs:
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v4
+      # AGP 9 lint aracı Java 21 API'si (List.removeLast) kullanıyor; 17 ile lintVital çöküyor.
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with: { distribution: temurin, java-version: '21' }
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '3.50.1', channel: stable, cache: true }
       - run: flutter pub get
