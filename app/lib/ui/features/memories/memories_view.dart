@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../data/repositories/memories_repository.dart';
+import '../../../config/links.dart';
 import '../../../data/services/media_picker.dart';
 import '../../../domain/models/memories.dart';
 import '../../../l10n/gen/app_localizations.dart';
@@ -49,11 +51,25 @@ class _MemoriesViewState extends State<MemoriesView> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(l.selectedCount(ok.length)),
-        content: TextField(
-          key: const Key('caption'),
-          controller: caption,
-          maxLength: 500,
-          decoration: InputDecoration(hintText: l.captionHint),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              key: const Key('caption'),
+              controller: caption,
+              maxLength: 500,
+              decoration: InputDecoration(hintText: l.captionHint),
+            ),
+            Text(l.shareRulesNotice, key: const Key('share-rules'), style: Theme.of(c).textTheme.bodySmall),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => launchUrl(legalUri('terms'), mode: LaunchMode.externalApplication),
+                child: Text(l.terms),
+              ),
+            ),
+          ],
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),

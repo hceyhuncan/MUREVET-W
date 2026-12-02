@@ -217,6 +217,8 @@ void main() {
     await t.tap(find.byKey(const Key('confirm')));
     await t.pumpAndSettle();
     expect(find.text('NEWC234'), findsOneWidget);
+    expect(find.byKey(const Key('guest-qr')), findsOneWidget);
+    expect(find.text('https://murevet-dev.web.app/katil.html?kod=NEWC234'), findsOneWidget);
   });
 
   testWidgets('yönetici başka bir ekip üyesine yetki verir', (t) async {

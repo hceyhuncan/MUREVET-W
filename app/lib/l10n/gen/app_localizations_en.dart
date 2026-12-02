@@ -359,4 +359,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mediaUnavailable => 'Media unavailable';
+
+  @override
+  String get shareRulesNotice =>
+      'By sharing, you agree that wedding hosts and guests will see this content and that it follows the content rules in the terms of use.';
 }

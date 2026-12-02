@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../config/links.dart';
 import '../admin_models.dart';
 import 'common.dart';
 
@@ -38,8 +40,50 @@ class CodesView extends StatelessWidget {
     );
   }
 
+  Widget _invite(BuildContext context, String code) {
+    final link = inviteUri(code).toString();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Wrap(
+        spacing: 24,
+        runSpacing: 12,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.all(8),
+            child: QrImageView(key: const Key('guest-qr'), data: link, size: 160),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Davet bağlantısı ve QR', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 4),
+                const Text('Davetiyeye basın veya mesajla paylaşın. Telefonda Murevet yüklüyse kod otomatik dolar, '
+                    'değilse Google Play açılır. QR görselini kaydetmek için sağ tıklayın veya ekran görüntüsü alın.'),
+                const SizedBox(height: 8),
+                SelectableText(link, key: const Key('guest-link')),
+                TextButton.icon(
+                  icon: const Icon(Icons.copy),
+                  label: const Text('Bağlantıyı kopyala'),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: link));
+                    if (context.mounted) toast(context, 'Davet bağlantısı kopyalandı.');
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final guest = codes.guestCode;
     return Column(
       children: [
         _row(context, 'Çift kodu', codes.ownerCode, 'Sadece gelin ve damada verin (en fazla 2 kişi). Bu kodla girenler düğünü yönetir.', 'owner-code'),
@@ -58,6 +102,7 @@ class CodesView extends StatelessWidget {
                   onPressed: onRotateGuest,
                 ),
         ),
+        if (guest != null) _invite(context, guest),
       ],
     );
   }

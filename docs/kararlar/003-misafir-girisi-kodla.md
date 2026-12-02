@@ -1,4 +1,4 @@
-# Karar 001: Misafirler hesap açmadan, kod ve adla katılır
+# Karar 003: Misafirler hesap açmadan, kod ve adla katılır
 Tarih: 2026-11-28 · Durum: Kabul edildi · Karar veren: Can
 
 ## Bağlam

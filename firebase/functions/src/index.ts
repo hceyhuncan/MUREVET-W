@@ -105,7 +105,7 @@ export const joinWithCode = onCall(async (req) => {
         tx.update(mRef, { role: 'owner', status: 'active' });
         tx.set(db().doc(`users/${uid}/memberships/${weddingId}`), { role: 'owner' }, { merge: true });
       }
-      // Onay adımı kaldırıldı (Karar 002): eski "pending" kayıtlar tekrar kodla gelince açılır.
+      // Onay adımı kaldırıldı (Karar 004): eski "pending" kayıtlar tekrar kodla gelince açılır.
       if (m.status === 'pending' && role !== 'owner') tx.update(mRef, { status: 'active' });
       return { weddingId, status: 'active', role: role === 'owner' ? 'owner' : m.role };
     }
@@ -114,7 +114,7 @@ export const joinWithCode = onCall(async (req) => {
       throw new HttpsError('failed-precondition', 'Bu düğünün sahip sayısı dolu');
     }
 
-    // Kod tek kapıdır; misafir onay beklemeden girer (Karar 002).
+    // Kod tek kapıdır; misafir onay beklemeden girer (Karar 004).
     const status = 'active';
     tx.set(mRef, { role, status, displayName, joinedAt: FieldValue.serverTimestamp() });
     tx.set(db().doc(`users/${uid}/memberships/${weddingId}`), {
@@ -131,7 +131,7 @@ export const adminCreateWedding = onCall(async (req) => {
   requireAdmin(req);
   const title = reqString(req.data?.title, 'title', 1, 80);
   const modules = parseModules(req.data?.modules);
-  const requireApproval = false; // Karar 002: onay adımı yok
+  const requireApproval = false; // Karar 004: onay adımı yok
   const contractRef = req.data?.contractRef ? reqString(req.data.contractRef, 'contractRef', 1, 64) : null;
 
   const wRef = db().collection('weddings').doc();

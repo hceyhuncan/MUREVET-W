@@ -31,8 +31,16 @@ panel() {
   flutter pub get
   flutter build web -t lib/main_admin.dart --release
   rm -rf "$ROOT/firebase/web-build" && cp -r "$ROOT/app/build/web" "$ROOT/firebase/web-build"
+  statik
   cd "$ROOT/firebase"
   $FT deploy --only hosting:admin --project $PROJECT --non-interactive
+}
+
+# Yasal sayfalar (/yasal/*.html) ve davet sayfası (/katil.html) panelle aynı siteye eklenir.
+statik() {
+  mkdir -p "$ROOT/firebase/web-build/yasal"
+  cp "$ROOT"/firebase/yasal/*.html "$ROOT/firebase/web-build/yasal/"
+  cp "$ROOT"/firebase/statik/* "$ROOT/firebase/web-build/"
 }
 
 # Misafir uygulamasının tarayıcı önizlemesi: geçici (14 gün) bir Hosting önizleme kanalına yüklenir.
@@ -42,6 +50,7 @@ onizleme() {
   flutter pub get
   flutter build web -t lib/main.dart --release
   rm -rf "$ROOT/firebase/web-build" && cp -r "$ROOT/app/build/web" "$ROOT/firebase/web-build"
+  statik
   cd "$ROOT/firebase"
   $FT hosting:channel:deploy onizleme --only admin --expires 14d --project $PROJECT --non-interactive
 }

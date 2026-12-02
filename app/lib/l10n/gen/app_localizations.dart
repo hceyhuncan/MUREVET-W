@@ -757,6 +757,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Medya yüklenemedi'**
   String get mediaUnavailable;
+
+  /// No description provided for @shareRulesNotice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşarak içeriğin düğün sahiplerine ve davetlilere görüneceğini ve kullanım koşullarındaki içerik kurallarına (çıplaklık, şiddet, nefret söylemi, başkasının iznini almadan paylaşım yasak) uyduğunu kabul edersin.'**
+  String get shareRulesNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -360,4 +360,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mediaUnavailable => 'Medya yüklenemedi';
+
+  @override
+  String get shareRulesNotice =>
+      'Paylaşarak içeriğin düğün sahiplerine ve davetlilere görüneceğini ve kullanım koşullarındaki içerik kurallarına (çıplaklık, şiddet, nefret söylemi, başkasının iznini almadan paylaşım yasak) uyduğunu kabul edersin.';
 }

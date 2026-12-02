@@ -23,9 +23,23 @@ class GateView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              Text(l.appName,
-                  textAlign: TextAlign.center,
-                  style: text.displaySmall?.copyWith(color: MurevetColors.rose, fontWeight: FontWeight.w600)),
+              Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(28),
+                  child: Image.asset('assets/marka/ikon-512.png', width: 112, height: 112),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text.rich(
+                TextSpan(children: [
+                  const TextSpan(text: 'MUR'),
+                  TextSpan(text: 'EVET', style: TextStyle(color: MurevetColors.evet)),
+                ]),
+                semanticsLabel: l.appName,
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                    color: MurevetColors.navy, fontWeight: FontWeight.w600, letterSpacing: 4),
+              ),
               const SizedBox(height: 24),
               Text(l.gateTitle, textAlign: TextAlign.center, style: text.headlineSmall),
               const SizedBox(height: 12),

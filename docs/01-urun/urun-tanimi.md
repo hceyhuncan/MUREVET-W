@@ -1,4 +1,6 @@
 # Ürün Tanımı: Murevet
+
+> Güncelleme 2026-12-02: M1 ve M10, Karar 003 ve 004'e göre düzeltildi. Gerçekleşme durumu: `docs/kapi-degerlendirmesi.md`.
 Sürüm: v1.0 · Tarih: 2026-11-27 · Durum: Kapı 1 onaylandı (Can, 2026-11-27) · Hazırlayan: urun-stratejisti
 
 > Bu doküman pazar araştırmasından önce yazıldı. Rakip ve fiyat bilgileri `TAHMİN:` etiketli; `docs/02-pazar/pazar-raporu.md` çıktıktan sonra güncellenecek.
@@ -58,7 +60,7 @@ MVP yalnızca **Must** satırlarını içerir. Hedef: tek mobil geliştirici + a
 | # | Özellik | Senaryo | Not |
 |---|---|---|---|
 | M0 | **Ön modül (giriş kapısı):** kodu olmayan kullanıcının gördüğü tek alan: Murevet tanıtımı, "Kodum var" (kod yaz / QR okut / bağlantıdan otomatik), gizlilik ve kullanım koşulları. Asıl uygulamaya, menülere veya herhangi bir düğün içeriğine erişim yok | 9 | Uygulama içinde fiyat veya satın alma yönlendirmesi yok (Play ödeme politikası, DOĞRULA). Play inceleme ekibi için **demo kodu** verilir (Uygulama erişimi beyanı). |
-| M1 | **Giriş:** Google ile giriş + e-posta bağlantısıyla giriş | 3 | Şifresiz. Telefon/SMS girişi SMS maliyeti nedeniyle Should'a alındı. |
+| M1 | **Giriş:** ~~Google ile giriş + e-posta bağlantısıyla giriş~~ → **Kod + ad, hesap yok** (arka planda Firebase anonim oturum). Google girişi yalnızca Lotus yönetim panelinde | 3 | Karar 003 (2026-11-28). |
 | M2 | **Yönetim paneli (Lotus iç kullanımı):** sözleşmeye göre düğün açma, çift bilgileri, etkinlikler, **paket ve modül atama, modül açık kalma pencereleri**, sahip ve davetli kodlarını üretme/iptal etme, düğünü kapatma | 1 | VARSAYIM: MVP'de basit bir web paneli (Firebase Hosting) veya uygulama içinde "yönetici" rolü. Çift düğünü uygulamada kendisi oluşturmaz. |
 | M3 | **Etkinlikler:** düğüne bağlı 1-5 etkinlik (kına, nişan, nikâh, düğün…) ad, tarih-saat, mekân adı, harita bağlantısı | 2 | Harita gömülü değil, Google Haritalar bağlantısı açılır. |
 | M4 | **Kodlar:** iki tür kod: **sahip kodu** (çifte, sahip rolünü açar) ve **davetli kodu** (6-8 karakter, karışan harfler yok: 0/O, 1/I); aynı kodu taşıyan QR ve bağlantı; QR'ı yazdırılabilir PNG olarak indirme | 1, 3 | Kodu yalnızca Lotus (sahip kodu) ve çift (davetli kodu) dağıtır. Kod yenileme ve kapatma, deneme hız sınırı (kaba kuvvet koruması). |
@@ -67,7 +69,7 @@ MVP yalnızca **Must** satırlarını içerir. Hedef: tek mobil geliştirici + a
 | M7 | **Düğün akışı:** ters kronolojik akış, etkinliğe göre filtre, tam ekran görüntüleme | 4 | Sadece düğün üyeleri görür. |
 | M8 | **Beğeni ve yorum** | 4 | Yorumlar düz metin, tek seviye. |
 | M9 | **(C. Arşiv modülüne taşındı, sonra karar)** Toplu indirme: düğün sahibi tüm medyayı orijinal kalitede indirir | 5 | MVP'de sunucuda ZIP hazırlanıp indirme bağlantısı verilir (TAHMİN: Cloud Function). |
-| M10 | **Roller ve erişim kontrolü:** sahip (çift, en fazla 2 kişi), davetli; isteğe bağlı **katılım onayı** (sahip açarsa kodla gelen herkes onay bekler); davetli listesi ve çıkarma | 6 | Sahip ikinci sahibi (eşini) davet eder. Ayrıcalık için katılım onayı varsayılan olarak açık önerilir (VARSAYIM). |
+| M10 | **Roller ve erişim kontrolü:** sahip (çift kodu, en fazla 2 kişi), davetli (davetli kodu); **onay adımı yok**; davetli listesi ve çıkarma, davetli kodunu yenileme | 6 | Karar 004 (2026-11-28). |
 | M11 | **Moderasyon (Play UGC zorunlu):** paylaşmadan önce içerik kurallarını kabul, her gönderi/yorumda şikayet, kullanıcı engelleme, sahip için gizleme/kaldırma ve kişiyi düğünden çıkarma, şikayet kuyruğu | 6, 7 | `ugc-moderasyon` skill'i. Kuyruk MVP'de Firestore koleksiyonu + e-posta bildirimi. |
 | M12 | **Bildirimler:** yeni paylaşım özeti (toplu, saatte en fazla 1), yoruma yanıt, etkinlik hatırlatması (1 gün önce) | 2, 4 | FCM. Bildirim izni Android 13+ çalışma zamanında istenir. |
 | M13 | **Profil ve hesap silme:** ad, profil fotoğrafı; uygulama içi hesap silme + web'den silme sayfası | 8 | Play hesap silme şartı (DOĞRULA). |

@@ -24,7 +24,7 @@ class _WeddingFormPageState extends State<WeddingFormPage> {
   late final _contract = TextEditingController(text: widget.initial?.contractRef ?? '');
   PackagePreset _package = PackagePreset.full;
   late DateTime _day = widget.initial?.paylasim.start ?? widget._clock().add(const Duration(days: 30));
-  final bool _approval = false; // Karar 002: onay adımı yok
+  final bool _approval = false; // Karar 004: onay adımı yok
   late ModuleWindow _k;
   late ModuleWindow _p;
   bool _saving = false;

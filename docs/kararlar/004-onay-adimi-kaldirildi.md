@@ -1,4 +1,4 @@
-# Karar 002: Katılımda onay adımı kaldırıldı
+# Karar 004: Katılımda onay adımı kaldırıldı
 Tarih: 2026-11-28 · Durum: Kabul edildi · Karar veren: Can
 
 ## Bağlam

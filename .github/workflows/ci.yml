@@ -18,6 +18,27 @@ jobs:
       - name: Yönetim paneli web derlemesi
         run: flutter build web -t lib/main_admin.dart
 
+  android:
+    # Denemelik Android APK'sı. key.properties olmadığı için debug anahtarıyla imzalanır:
+    # telefona doğrudan yüklenebilir, Play'e YÜKLENEMEZ (Play için yükleme anahtarıyla AAB gerekir).
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.1', channel: stable, cache: true }
+      - run: flutter pub get
+      - name: APK derle (release, debug imzalı)
+        run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk murevet-deneme-${{ github.sha }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: murevet-android-apk
+          path: app/murevet-deneme-*.apk
+          retention-days: 30
+
   backend:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: firebase/functions } }

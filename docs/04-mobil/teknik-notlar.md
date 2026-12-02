@@ -30,7 +30,7 @@ cd app && flutter run --dart-define=USE_EMULATOR=true     # emülatör adresi 10
 
 ## Henüz yapılmayanlar
 - Gerçek Firebase projesi (`murevet-dev`) ve `flutterfire configure` (Can'ın hesabı gerekli).
-- Misafir girişi: kod + ad, arka planda Firebase anonim oturumu (Karar 001). Uygulamada Google girişi yok; yalnızca yönetim paneli Google kullanır.
+- Misafir girişi: kod + ad, arka planda Firebase anonim oturumu (Karar 003). Uygulamada Google girişi yok; yalnızca yönetim paneli Google kullanır.
 - QR okutma (kamera) ve `https://…/join?code=` bağlantı alanı (alan adı belli olunca).
 - Storage kuralı testleri (PR C ile).
 
