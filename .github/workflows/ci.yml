@@ -1,0 +1,56 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.1', channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Yönetim paneli web derlemesi
+        run: flutter build web -t lib/main_admin.dart
+
+  android:
+    # Denemelik Android APK'sı. key.properties olmadığı için debug anahtarıyla imzalanır:
+    # telefona doğrudan yüklenebilir, Play'e YÜKLENEMEZ (Play için yükleme anahtarıyla AAB gerekir).
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      # AGP 9 lint aracı Java 21 API'si (List.removeLast) kullanıyor; 17 ile lintVital çöküyor.
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.1', channel: stable, cache: true }
+      - run: flutter pub get
+      - name: APK derle (release, debug imzalı)
+        run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk murevet-deneme-${{ github.sha }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: murevet-android-apk
+          path: app/murevet-deneme-*.apk
+          retention-days: 30
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: firebase/functions } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: firebase/functions/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: npm ci
+      - run: npm install -g firebase-tools@14
+      - run: npm run build
+      - name: Güvenlik kuralları ve fonksiyon testleri (emülatör)
+        run: firebase emulators:exec --only auth,firestore,storage,functions --project demo-murevet "npx jest --runInBand"

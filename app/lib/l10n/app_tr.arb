@@ -1,0 +1,165 @@
+{
+  "@@locale": "tr",
+  "appName": "Murevet",
+  "gateTitle": "Sadece davetlilere özel",
+  "gateBody": "Murevet, her düğün için ayrı ve kapalı bir alan. İçeri girmek için düğün sahibinin size verdiği kod gerekir.",
+  "gateHaveCode": "Kodum var",
+  "gateNoCode": "Kodunuz yoksa düğün sahibinden isteyin.",
+  "privacyPolicy": "Gizlilik politikası",
+  "terms": "Kullanım koşulları",
+  "kvkkNotice": "KVKK aydınlatma metni",
+  "codeTitle": "Düğün kodunu girin",
+  "codeHint": "Örn. ABC D234",
+  "codeInvalidFormat": "Kod 7 veya 10 karakter olmalı ve sadece harf ve rakam içermeli.",
+  "nameLabel": "Adınız soyadınız",
+  "nameHint": "Diğer davetliler sizi bu adla görür",
+  "nameRequired": "Lütfen adınızı yazın.",
+  "join": "Katıl",
+  "noAccountNeeded": "Hesap veya e-posta gerekmez; kodunuz ve adınız yeterli.",
+  "errorCodeNotFound": "Bu kod geçersiz veya artık kullanılmıyor.",
+  "errorTooManyAttempts": "Çok fazla hatalı deneme yaptınız. Lütfen bir saat sonra tekrar deneyin.",
+  "errorWeddingClosed": "Bu düğün şu an erişime kapalı.",
+  "errorRemoved": "Bu düğüne erişiminiz kaldırılmış.",
+  "errorGeneric": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+  "myWeddings": "Düğünlerim",
+  "joinAnother": "Başka bir düğüne katıl",
+  "pendingTitle": "Onay bekleniyor",
+  "pendingBody": "Düğün sahibi katılımınızı onayladığında içeri girebilirsiniz.",
+  "roleOwner": "Sahip",
+  "roleGuest": "Davetli",
+  "tabProgram": "Program",
+  "tabMemories": "Anılar",
+  "moduleClosed": "Bu bölüm şu an kapalı.",
+  "comingSoon": "Bu bölüm yakında burada.",
+  "settings": "Ayarlar",
+  "signOut": "Çıkış yap",
+  "deleteAccount": "Hesabımı sil",
+  "deleteAccountConfirm": "Hesabınız, yüklediğiniz tüm fotoğraf ve videolar, yorumlarınız ve LCV yanıtlarınız kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+  "cancel": "Vazgeç",
+  "delete": "Sil",
+  "accountDeleted": "Hesabınız silindi.",
+  "announcements": "Duyurular",
+  "noAnnouncements": "Henüz duyuru yok.",
+  "writeAnnouncement": "Duyuru yaz",
+  "announcementHint": "Davetlilere iletmek istediğiniz mesaj",
+  "send": "Gönder",
+  "program": "Program",
+  "noEvents": "Henüz etkinlik eklenmedi.",
+  "addEvent": "Etkinlik ekle",
+  "editEvent": "Etkinliği düzenle",
+  "eventName": "Etkinlik adı",
+  "eventNameHint": "Örn. Kına, Nikâh, Düğün",
+  "venueName": "Mekân",
+  "address": "Adres (isteğe bağlı)",
+  "mapUrl": "Harita bağlantısı (isteğe bağlı)",
+  "mapUrlInvalid": "Bağlantı https:// ile başlamalı.",
+  "pickDate": "Tarih",
+  "pickTime": "Saat",
+  "save": "Kaydet",
+  "openMap": "Haritada aç",
+  "fieldRequired": "Bu alan gerekli.",
+  "rsvpTitle": "Katılım durumunuz",
+  "rsvpYes": "Katılıyorum",
+  "rsvpNo": "Katılamıyorum",
+  "rsvpMaybe": "Belki",
+  "rsvpHeadcount": "Kaç kişi geleceksiniz?",
+  "rsvpNote": "Not (isteğe bağlı)",
+  "rsvpSaved": "Yanıtınız kaydedildi.",
+  "guests": "Davetliler",
+  "pendingApprovals": "Onay bekleyenler",
+  "approve": "Onayla",
+  "reject": "Reddet",
+  "removeGuest": "Düğünden çıkar",
+  "removeGuestConfirm": "{name} düğünden çıkarılsın mı? Bu kişi düğünün içeriğini artık göremeyecek.",
+  "@removeGuestConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guestCode": "Davetli kodu",
+  "rotateCode": "Kodu yenile",
+  "rotateCodeConfirm": "Yeni kod oluşturulunca eski kod çalışmaz. Daha önce katılanlar etkilenmez.",
+  "shareCodeHint": "Bu kodu davetiye ve masalara koyun. Davetliler uygulamada \"Kodum var\" ile girer.",
+  "rsvpSummary": "{yes} kişi geliyor · {no} gelemiyor · {maybe} belki · {none} yanıtsız",
+  "@rsvpSummary": {
+    "placeholders": {
+      "yes": {
+        "type": "int"
+      },
+      "no": {
+        "type": "int"
+      },
+      "maybe": {
+        "type": "int"
+      },
+      "none": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleClosedEdit": "Bu bölümün düzenleme süresi doldu.",
+  "saveFailed": "Kaydedilemedi. Bölüm kapanmış olabilir.",
+  "noMemories": "Henüz anı paylaşılmadı. İlk fotoğrafı siz ekleyin.",
+  "addMemory": "Anı ekle",
+  "uploadClosed": "Yükleme süresi doldu. Paylaşılan anılar burada kalmaya devam eder.",
+  "captionHint": "Açıklama (isteğe bağlı)",
+  "share": "Paylaş",
+  "uploading": "Yükleniyor… %{percent}",
+  "@uploading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadDone": "{count} anı paylaşıldı.",
+  "@uploadDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadFailed": "Yüklenemedi. Yükleme süresi dolmuş olabilir.",
+  "fileTooLarge": "Bazı dosyalar atlandı: fotoğraf en fazla 15 MB, video en fazla 150 MB olabilir.",
+  "selectedCount": "{count} dosya seçildi",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comments": "Yorumlar",
+  "noComments": "Henüz yorum yok.",
+  "writeComment": "Yorum yazın",
+  "like": "Beğen",
+  "report": "Şikayet et",
+  "reportTitle": "Neden şikayet ediyorsunuz?",
+  "reasonInappropriate": "Uygunsuz içerik",
+  "reasonHarassment": "Taciz veya zorbalık",
+  "reasonNudity": "Çıplaklık",
+  "reasonCopyright": "Telif hakkı",
+  "reasonOther": "Diğer",
+  "reportSent": "Şikayetiniz düğün sahibine iletildi.",
+  "blockUser": "Kişiyi engelle",
+  "blockConfirm": "{name} engellensin mi? Paylaşımlarını ve yorumlarını artık görmezsiniz.",
+  "@blockConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blocked": "Engellendi.",
+  "hide": "Gizle",
+  "unhide": "Tekrar göster",
+  "hiddenBadge": "Gizli (sadece siz görüyorsunuz)",
+  "deletePostConfirm": "Bu anı silinsin mi? Bu işlem geri alınamaz.",
+  "deleteCommentConfirm": "Bu yorum silinsin mi?",
+  "videoLabel": "Video",
+  "mediaUnavailable": "Medya yüklenemedi",
+  "shareRulesNotice": "Paylaşarak içeriğin düğün sahiplerine ve davetlilere görüneceğini ve kullanım koşullarındaki içerik kurallarına (çıplaklık, şiddet, nefret söylemi, başkasının iznini almadan paylaşım yasak) uyduğunu kabul edersin."
+}
